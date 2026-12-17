@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美食顾问 · 沙县小吃 · 千年烟火</title>
+  <meta name="description" content="沙县小吃美食顾问：懂非遗、懂味道、懂搭配的 AI 助手，根据点餐单、口味偏好与预算推荐搭配并解答非遗文化问题。">
+  <meta name="theme-color" content="#170c08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3251f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff3e0' font-family='serif' font-weight='bold'%3E沙%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <a class="brand" href="main.html">
+      <span class="brand-seal" aria-hidden="true">沙县</span>
+      <span class="brand-text">
+        <b>沙县小吃</b>
+        <small>SHAXIAN DELICACIES</small>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a href="main.html">首页</a>
+      <a href="menu.html">招牌菜单</a>
+      <a href="heritage.html">世界非遗</a>
+      <a href="advisor.html" class="active">美食顾问</a>
+    </nav>
+    <div class="user-box">
+      <a class="cart-link" href="menu.html" title="查看点餐单">点餐单 <b id="cartCount">0</b></a>
+      <span class="avatar" id="avatar">A</span>
+      <span class="username" id="username">admin</span>
+      <button type="button" class="logout-btn" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 页面标题 -->
+  <section class="page-hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="page-hero-inner">
+      <p class="page-eyebrow">AI FOOD ADVISOR · 美食顾问</p>
+      <h1>沙县美食顾问</h1>
+      <p class="page-lead">懂非遗、懂味道、懂搭配的 AI 助手。告诉它人数、口味和预算，或直接粘贴你的点餐单，让它帮你搭一搭。</p>
+    </div>
+  </section>
+
+  <!-- 美食顾问 -->
+  <section class="advisor-section">
+    <div class="advisor-layout">
+      <aside class="advisor-info">
+        <p class="ai-eyebrow">HOW TO ASK</p>
+        <h2>怎么问更准？</h2>
+        <p class="ai-desc">点击下面的推荐问题会自动复制，粘贴到右侧对话框发送即可；也可以自己在对话框里输入。</p>
+
+        <div class="prompt-list">
+          <button type="button" class="prompt-item" data-prompt-cart="1">
+            <span class="prompt-no">01</span>
+            <span class="prompt-text">点评我的点餐单，再推荐加点（自动带入当前点餐单）</span>
+            <span class="prompt-copy">复制</span>
+          </button>
+          <button type="button" class="prompt-item" data-prompt="介绍一下沙县小吃的“四大金刚”和它们的制作技艺。">
+            <span class="prompt-no">02</span>
+            <span class="prompt-text">介绍“四大金刚”和制作技艺</span>
+            <span class="prompt-copy">复制</span>
+          </button>
+          <button type="button" class="prompt-item" data-prompt="沙县小吃是什么时候列入世界非遗的？有哪些文化故事？">
+            <span class="prompt-no">03</span>
+            <span class="prompt-text">沙县小吃与世界非遗的故事</span>
+            <span class="prompt-copy">复制</span>
+          </button>
+          <button type="button" class="prompt-item" data-prompt="我和朋友两个人，预算 30 元以内，一个口味清淡一个口味偏重，怎么点比较合适？">
+            <span class="prompt-no">04</span>
+            <span class="prompt-text">两个人 30 元预算，一清淡一重口怎么点</span>
+            <span class="prompt-copy">复制</span>
+          </button>
+        </div>
+
+        <ul class="ai-tips">
+          <li>说清人数、口味与预算，推荐会更贴合</li>
+          <li>点餐后可从菜单页点「问问美食顾问」自动带入点餐单</li>
+          <li>顾问回答仅供点餐参考，菜品与价格以门店为准</li>
+        </ul>
+      </aside>
+
+      <div class="advisor-chat">
+        <div class="advisor-chat-head">
+          <div class="advisor-chat-title">
+            <span class="agent-logo" aria-hidden="true">问</span>
+            <div>
+              <b>沙县美食顾问</b>
+              <span class="advisor-status" id="advisorStatus"><i aria-hidden="true"></i><em id="advisorStatusText">连接中…</em></span>
+            </div>
+          </div>
+          <div class="advisor-chat-tools">
+            <button type="button" class="advisor-tool-btn" id="advisorRefresh" title="重新连接" aria-label="重新连接智能体">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg>
+            </button>
+            <a class="advisor-tool-btn" id="advisorOpenNew" target="_blank" rel="noopener" title="在新窗口打开" aria-label="在新窗口打开智能体">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-6.5 6.5"/><path d="M11 5H6.5A2.5 2.5 0 0 0 4 7.5v10A2.5 2.5 0 0 0 6.5 20h10a2.5 2.5 0 0 0 2.5-2.5V13"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="advisor-frame-wrap">
+          <div class="agent-loading" id="advisorLoading">
+            <span class="agent-spinner" aria-hidden="true"></span>
+            <p>美食顾问正在赶来…</p>
+          </div>
+          <iframe id="advisorFrame" title="沙县美食顾问" allow="microphone; camera; clipboard-write; fullscreen"></iframe>
+          <div class="advisor-fallback" id="advisorFallback" hidden>
+            <p>还没有配置智能体应用链接。<br>请打开 <b>js/config.js</b>，把 AGENT_URL 换成 Dify 应用的访问地址。</p>
+          </div>
+        </div>
+        <div class="advisor-chat-foot">POWERED BY <b>Dify</b> · 回答由 AI 生成，仅供点餐参考</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-seal" aria-hidden="true">沙县</div>
+    <nav class="footer-links" aria-label="页脚导航">
+      <a href="main.html">首页</a>
+      <a href="menu.html">招牌菜单</a>
+      <a href="heritage.html">世界非遗</a>
+      <a href="advisor.html">美食顾问</a>
+    </nav>
+    <p>© 2026 沙县小吃 · 国民小馆 · 课程设计作品 · 菜品与价格仅为演示</p>
+    <p class="footer-sub">千年烟火 · 一脉相承 · 人类非物质文化遗产代表作名录（中餐 · 沙县小吃制作技艺）</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/advisor.js"></script>
+</body>
+</html>

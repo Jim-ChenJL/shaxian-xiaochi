@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 沙县小吃 · 千年烟火</title>
+  <meta name="description" content="沙县小吃 · 国民小馆登录页：千年烟火，一味知沙县。世界非遗主题点餐体验，今日签随机搭配、点餐单一键生成、美食顾问随时在线。">
+  <meta name="theme-color" content="#170c08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3251f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff3e0' font-family='serif' font-weight='bold'%3E沙%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+  <main class="login-shell">
+    <!-- 左侧品牌区 -->
+    <section class="brand-panel">
+      <canvas class="dust-canvas" id="dustCanvas" aria-hidden="true"></canvas>
+      <div class="pattern-layer" aria-hidden="true"></div>
+      <div class="glow-layer" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="steam-layer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span>
+      </div>
+      <div class="frame-line" aria-hidden="true"></div>
+      <div class="watermark" aria-hidden="true">沙县</div>
+
+      <div class="brand-top">
+        <span class="brand-seal" aria-hidden="true">沙县</span>
+        <div class="brand-name">
+          沙县小吃
+          <small>SHAXIAN DELICACIES · 国民小馆</small>
+        </div>
+      </div>
+
+      <div class="brand-main">
+        <div class="heritage-badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          人类非物质文化遗产代表作名录 · 中餐（沙县小吃制作技艺）
+        </div>
+        <h1>千年<span class="gold">烟火气</span><br>一味知沙县</h1>
+        <p class="brand-sub">沙县小吃距今已有 1600 多年历史，米、面、杂粮、肉四大系列 240 余种小吃。2026 年 12 月，沙县小吃制作技艺随“中餐”列入联合国教科文组织人类非物质文化遗产代表作名录。登录后即可在线点单、抽今日签，还能随时召唤美食顾问。</p>
+      </div>
+
+      <div class="brand-bottom">
+        <ul class="feature-list">
+          <li>
+            <span class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg>
+            </span>
+            世界非遗主题 · 招牌九味在线点单
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg>
+            </span>
+            今日签随机搭配 · 点餐单一键生成
+          </li>
+          <li>
+            <span class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17.5 19 7.5"/></svg>
+            </span>
+            接入 Dify 智能体 · 美食顾问随时在线
+          </li>
+        </ul>
+
+        <div class="brand-bowl" aria-hidden="true">
+          <div class="bowl-halo"></div>
+          <div class="bowl-seal">非遗</div>
+          <svg viewBox="0 0 320 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lb-bowl" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9d9bf"/>
+              </linearGradient>
+              <linearGradient id="lb-band" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#b3251f"/><stop offset="0.5" stop-color="#d64530"/><stop offset="1" stop-color="#a51f1a"/>
+              </linearGradient>
+              <radialGradient id="lb-shadow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#1a0603" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#1a0603" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g class="steam">
+              <path d="M118 92 C108 74 128 66 118 48 C110 34 126 26 120 10" stroke="rgba(255,236,200,0.8)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M160 86 C150 68 170 60 160 42 C152 28 168 20 162 4" stroke="rgba(255,236,200,0.65)" stroke-width="5" stroke-linecap="round" style="animation-delay:.7s"/>
+              <path d="M202 92 C192 74 212 66 202 48 C194 34 210 26 204 10" stroke="rgba(255,236,200,0.8)" stroke-width="5" stroke-linecap="round" style="animation-delay:1.3s"/>
+            </g>
+            <ellipse cx="160" cy="264" rx="120" ry="17" fill="url(#lb-shadow)"/>
+            <path d="M52 130 C56 202 100 252 160 252 C220 252 264 202 268 130 Z" fill="url(#lb-bowl)"/>
+            <path d="M58 158 Q160 198 262 158 L255 182 Q160 220 65 182 Z" fill="url(#lb-band)"/>
+            <path d="M62 174 Q160 210 258 174" stroke="rgba(246,196,83,0.85)" stroke-width="1.6"/>
+            <text x="160" y="228" text-anchor="middle" font-size="21" font-weight="800" letter-spacing="5" fill="#a51f1a" font-family="'Songti SC','STSong','SimSun',serif">沙县小吃</text>
+            <ellipse cx="160" cy="130" rx="110" ry="26" fill="#fffdf8"/>
+            <ellipse cx="160" cy="132" rx="94" ry="19" fill="#f2d69b"/>
+            <path d="M84 132 C110 120 140 142 170 130 C196 120 220 138 238 130" stroke="#d99a2b" stroke-width="5" stroke-linecap="round"/>
+            <path d="M96 138 C124 128 150 148 178 138 C200 130 220 144 232 138" stroke="#f6c453" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="132" cy="128" r="3.4" fill="#3f8a48"/>
+            <circle cx="176" cy="126" r="3" fill="#3f8a48"/>
+            <circle cx="206" cy="134" r="2.6" fill="#3f8a48"/>
+            <path d="M206 34 L300 118" stroke="#5a3418" stroke-width="6" stroke-linecap="round"/>
+            <path d="M218 28 L310 110" stroke="#7a4a24" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="brand-foot">© 2026 沙县小吃 · 国民小馆 · 课程设计作品</div>
+    </section>
+
+    <!-- 右侧登录表单 -->
+    <section class="form-panel">
+      <div class="login-card">
+        <div class="card-head">
+          <p class="card-eyebrow">WELCOME BACK</p>
+          <h2 id="formTitle">欢迎回来</h2>
+          <p id="formSub">登录你的账号，开启今天这一餐</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <label class="field">
+            <span>账号</span>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.6 4.1-5.4 7.5-5.4s6.1 1.8 7.5 5.4"/>
+              </svg>
+              <input id="account" type="text" autocomplete="username" placeholder="请输入账号" maxlength="20">
+            </div>
+          </label>
+
+          <label class="field">
+            <span>密码</span>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.6" r="1.3" fill="currentColor" stroke="none"/>
+              </svg>
+              <input id="password" type="password" autocomplete="current-password" placeholder="请输入密码" maxlength="32">
+              <button type="button" class="eye-btn" id="togglePwd" title="显示密码" aria-label="显示或隐藏密码">
+                <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3l18 18"/><path d="M10.6 6.1c.5-.1.9-.1 1.4-.1 6 0 9.5 6 9.5 6a17 17 0 0 1-2.7 3.4"/><path d="M6.5 7.6A16.6 16.6 0 0 0 2.5 12s3.5 6 9.5 6c1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+                </svg>
+              </button>
+            </div>
+          </label>
+
+          <label class="field" id="confirmField" hidden>
+            <span>确认密码</span>
+            <div class="input-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/>
+              </svg>
+              <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="请再次输入密码" maxlength="32">
+            </div>
+          </label>
+
+          <label class="field">
+            <span>验证码</span>
+            <div class="captcha-row">
+              <div class="input-wrap">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3.2 19 6v5.4c0 4.3-2.9 7.4-7 9.4-4.1-2-7-5.1-7-9.4V6l7-2.8Z"/><path d="M9 12.2l2.1 2.1L15.2 10"/>
+                </svg>
+                <input id="captcha" type="text" autocomplete="off" placeholder="请输入验证码" maxlength="4">
+              </div>
+              <canvas id="captchaCanvas" width="112" height="48" title="点击刷新验证码"></canvas>
+            </div>
+          </label>
+
+          <div class="form-row" id="formRow">
+            <label class="checkbox">
+              <input type="checkbox" id="remember" checked>
+              <span>记住我</span>
+            </label>
+            <a href="#" id="forgotLink">忘记密码？</a>
+          </div>
+
+          <p class="form-error" id="formError" role="alert"></p>
+
+          <button type="submit" class="btn-login" id="submitBtn">登 录</button>
+        </form>
+
+        <p class="switch-line">还没有账号？<a href="#" id="switchMode">立即注册</a></p>
+        <div class="demo-hint" id="demoHint">演示账号：<b>admin</b> / 密码：<b>123456</b></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

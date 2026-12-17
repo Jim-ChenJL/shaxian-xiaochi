@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>招牌菜单 · 沙县小吃 · 千年烟火</title>
+  <meta name="description" content="沙县小吃招牌九味在线点餐：拌面、扁肉、蒸饺、炖罐、烫嘴豆腐、卤鸭腿、卤蛋、芋饺、花生汤，加入点餐单自动算总价并生成取餐号。">
+  <meta name="theme-color" content="#170c08">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b3251f'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff3e0' font-family='serif' font-weight='bold'%3E沙%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <a class="brand" href="main.html">
+      <span class="brand-seal" aria-hidden="true">沙县</span>
+      <span class="brand-text">
+        <b>沙县小吃</b>
+        <small>SHAXIAN DELICACIES</small>
+      </span>
+    </a>
+    <nav class="topnav">
+      <a href="main.html">首页</a>
+      <a href="menu.html" class="active">招牌菜单</a>
+      <a href="heritage.html">世界非遗</a>
+      <a href="advisor.html">美食顾问</a>
+    </nav>
+    <div class="user-box">
+      <a class="cart-link" href="menu.html" title="查看点餐单">点餐单 <b id="cartCount">0</b></a>
+      <span class="avatar" id="avatar">A</span>
+      <span class="username" id="username">admin</span>
+      <button type="button" class="logout-btn" id="logoutBtn">退出</button>
+    </div>
+  </header>
+
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- 页面标题 -->
+  <section class="page-hero">
+    <div class="hero-pattern" aria-hidden="true"></div>
+    <div class="page-hero-inner">
+      <p class="page-eyebrow">SIGNATURE MENU · 招牌九味</p>
+      <h1>招牌菜单</h1>
+      <p class="page-lead">点击「加入点餐单」自由搭配，右侧实时统计数量和总价；「一键经典搭配」会清空原点餐单，并从多套经典组合里换一套新的（每点一次换一套）。</p>
+    </div>
+  </section>
+
+  <!-- 招牌菜单 + 点餐单 -->
+  <section class="menu-section" id="menu">
+    <div class="menu-layout">
+      <div class="menu-main">
+        <div class="cat-tabs" id="catTabs">
+          <button type="button" class="cat-tab active" data-cat="all">全部</button>
+          <button type="button" class="cat-tab" data-cat="staple">主食</button>
+          <button type="button" class="cat-tab" data-cat="soup">汤品</button>
+          <button type="button" class="cat-tab" data-cat="lu">卤味</button>
+          <button type="button" class="cat-tab" data-cat="snack">小吃</button>
+          <button type="button" class="cat-tab" data-cat="sweet">甜品</button>
+        </div>
+        <div class="dish-grid" id="dishGrid"></div>
+      </div>
+
+      <aside class="cart-card" aria-label="点餐单">
+        <div class="cart-head">
+          <div>
+            <h3>点餐单</h3>
+            <small>ORDER LIST</small>
+          </div>
+          <button type="button" class="cart-clear" id="cartClearBtn" hidden>清空</button>
+        </div>
+        <div class="cart-empty" id="cartEmpty">还没有选菜，<br>从左边挑几样想吃的吧。</div>
+        <ul class="cart-list" id="cartList"></ul>
+        <div class="cart-total">
+          <span>合计</span>
+          <b id="cartTotal">¥0</b>
+        </div>
+        <div class="cart-actions">
+          <button type="button" class="btn-ghost cart-btn" id="comboBtn">一键经典搭配</button>
+          <button type="button" class="btn-primary cart-btn" id="submitOrderBtn">生成点餐单</button>
+          <button type="button" class="cart-agent-link" id="askAgentBtn">拿不准？问问美食顾问 →</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-seal" aria-hidden="true">沙县</div>
+    <nav class="footer-links" aria-label="页脚导航">
+      <a href="main.html">首页</a>
+      <a href="menu.html">招牌菜单</a>
+      <a href="heritage.html">世界非遗</a>
+      <a href="advisor.html">美食顾问</a>
+    </nav>
+    <p>© 2026 沙县小吃 · 国民小馆 · 课程设计作品 · 菜品与价格仅为演示</p>
+    <p class="footer-sub">千年烟火 · 一脉相承 · 人类非物质文化遗产代表作名录（中餐 · 沙县小吃制作技艺）</p>
+  </footer>
+
+  <!-- 点餐单弹窗 -->
+  <div class="order-overlay" id="orderOverlay" aria-hidden="true">
+    <div class="order-card" role="dialog" aria-modal="true" aria-label="点餐单">
+      <button type="button" class="order-close" id="orderCloseBtn" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+      </button>
+      <p class="order-eyebrow">SHAXIAN · ORDER CONFIRMED</p>
+      <h3 class="order-title">点餐单已生成</h3>
+      <div class="order-no">
+        <span>取餐号</span>
+        <b id="orderNo">A100</b>
+      </div>
+      <ul class="order-items" id="orderItems"></ul>
+      <div class="order-total"><span>合计</span><b id="orderTotal">¥0</b></div>
+      <p class="order-note">到店报取餐号即可取餐（演示页面，不会真实下单）。</p>
+      <div class="order-stamp" aria-hidden="true">已受理</div>
+      <div class="order-actions">
+        <button type="button" class="btn-ghost" id="copyOrderBtn">复制点餐单</button>
+        <button type="button" class="btn-primary" id="orderDoneBtn">好的，谢谢</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 美食顾问悬浮窗 -->
+  <button type="button" class="agent-fab" id="agentFab" title="打开美食顾问" aria-label="打开美食顾问">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 11h16"/><path d="M5 11c0 4.2 2.8 7.5 7 7.5s7-3.3 7-7.5"/><path d="M9 7.5c0-1.4 1-1.8 1-3"/><path d="M13 7.5c0-1.4 1-1.8 1-3"/>
+    </svg>
+  </button>
+
+  <div class="agent-dock" id="agentDock" role="dialog" aria-label="美食顾问">
+    <div class="agent-head">
+      <div class="agent-title">
+        <span class="agent-logo" aria-hidden="true">问</span>
+        沙县美食顾问
+        <small>AI</small>
+      </div>
+      <div class="agent-tools">
+        <button type="button" id="agentRefresh" title="刷新" aria-label="刷新智能体">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.5h-4.5"/></svg>
+        </button>
+        <button type="button" id="agentExpand" title="展开" aria-label="展开或还原智能体">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-6.5 6.5"/><path d="M10 20H4v-6"/><path d="M4 20l6.5-6.5"/></svg>
+        </button>
+        <button type="button" id="agentClose" title="关闭" aria-label="关闭智能体">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="agent-body">
+      <div class="agent-loading" id="agentLoading" hidden>
+        <span class="agent-spinner" aria-hidden="true"></span>
+        <p>美食顾问正在赶来…</p>
+      </div>
+      <iframe id="agentFrame" title="沙县美食顾问" allow="microphone; camera; clipboard-write; fullscreen"></iframe>
+      <div class="agent-fallback" id="agentFallback" hidden>
+        <p>还没有配置智能体应用链接。<br>请打开 <b>js/config.js</b>，把 AGENT_URL 换成 Dify 应用的访问地址。</p>
+        <a class="btn-primary" id="agentOpenNew" target="_blank" rel="noopener">在新窗口打开智能体</a>
+      </div>
+    </div>
+    <div class="agent-foot">
+      POWERED BY <b>Dify</b>
+      <a id="agentOpenNewLink" target="_blank" rel="noopener">无法显示？在新窗口打开 ↗</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/agent.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
